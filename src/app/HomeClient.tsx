@@ -5,7 +5,6 @@ import { AboutSection } from "@/components/AboutSection";
 import { QuoteSection } from "@/components/QuoteSection";
 import { HomeFooter } from "@/components/HomeFooter";
 import { LaptopFreeBanner } from "@/components/LaptopFreeBanner";
-import { HolidayHoursBanner, useHolidayHours } from "@/components/HolidayHoursBanner";
 // Saisonal (Sommer/Hitze): bei Bedarf wieder einkommentieren – hier und unten bei <ClimateBanner />
 // import { ClimateBanner } from "@/components/ClimateBanner";
 import { useState, useEffect } from "react";
@@ -17,7 +16,6 @@ interface HomeClientProps {
 
 export function HomeClient({ initialNextEvent }: HomeClientProps) {
   const [footerModal, setFooterModal] = useState<"imprint" | "privacy" | "terms" | null>(null);
-  const holidayHours = useHolidayHours();
 
   // Prevent body scroll when footer modal is open
   useEffect(() => {
@@ -36,9 +34,7 @@ export function HomeClient({ initialNextEvent }: HomeClientProps) {
       <main data-page="home" className="relative min-h-screen bg-background text-primary font-serif pt-[100px] md:pt-[150px] overflow-x-hidden">
         {/* Saisonal ausgeblendet – nächsten Sommer wieder einkommentieren (auch den Import oben): */}
         {/* <ClimateBanner /> */}
-        {/* Über die Feiertage ersetzt der Öffnungszeiten-Banner den Laptop-Hinweis;
-            nach dem letzten Eintrag erscheint wieder der LaptopFreeBanner. */}
-        {holidayHours.length > 0 ? <HolidayHoursBanner entries={holidayHours} /> : <LaptopFreeBanner />}
+        <LaptopFreeBanner />
         <div className="md:scale-[0.855] md:origin-top">
           <HeroSection />
           <AboutSection />
